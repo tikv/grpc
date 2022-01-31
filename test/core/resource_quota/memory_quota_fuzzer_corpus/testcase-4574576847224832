@@ -623,8 +623,6 @@ actions {
   quota: 2048
   allocator: 16779008
   allocation: 6
-  rebind_quota {
-  }
 }
 actions {
   allocator: 79

@@ -40,10 +40,8 @@ class StressTest {
   void Run(int seconds) {
     std::vector<std::thread> threads;
 
-    // A few threads constantly rebinding allocators to different quotas.
-    threads.reserve(2 + 2 + 3 * allocators_.size());
-    for (int i = 0; i < 2; i++) threads.push_back(Run(Rebinder));
-    // And another few threads constantly resizing quotas.
+    // Two threads constantly resizing quotas.
+    threads.reserve(2 + 3 * allocators_.size());
     for (int i = 0; i < 2; i++) threads.push_back(Run(Resizer));
 
     // For each (allocator, pass), start a thread continuously allocating from
@@ -87,7 +85,6 @@ class StressTest {
     explicit State(StressTest* test)
         : test_(test),
           quotas_distribution_(0, test_->quotas_.size() - 1),
-          allocators_distribution_(0, test_->allocators_.size() - 1),
           size_distribution_(1, 4 * 1024 * 1024),
           quota_size_distribution_(1024 * 1024, size_t(8) * 1024 * 1024 * 1024),
           choose_variable_size_(1, 100) {}
@@ -96,12 +93,6 @@ class StressTest {
     // Not thread-safe, only callable from the owning thread.
     MemoryQuota* RandomQuota() {
       return &test_->quotas_[quotas_distribution_(g_)];
-    }
-
-    // Choose a random allocator, and return a borrowed pointer to it.
-    // Not thread-safe, only callable from the owning thread.
-    MemoryOwner* RandomAllocator() {
-      return &test_->allocators_[allocators_distribution_(g_)];
     }
 
     // Random memory request size - 1% of allocations are chosen to be variable
@@ -149,7 +140,6 @@ class StressTest {
     // Distribution to choose a quota.
     std::uniform_int_distribution<size_t> quotas_distribution_;
     // Distribution to choose an allocator.
-    std::uniform_int_distribution<size_t> allocators_distribution_;
     // Distribution to choose an allocation size.
     std::uniform_int_distribution<size_t> size_distribution_;
     // Distribution to choose a quota size.
@@ -165,13 +155,6 @@ class StressTest {
   };
   // Type alias since we always pass around these shared pointers.
   using StatePtr = std::shared_ptr<State>;
-
-  // Choose one allocator, one quota, rebind the allocator to the quota.
-  static void Rebinder(StatePtr st) {
-    auto* allocator = st->RandomAllocator();
-    auto* quota = st->RandomQuota();
-    allocator->Rebind(quota);
-  }
 
   // Choose one allocator, resize it to a randomly chosen size.
   static void Resizer(StatePtr st) {

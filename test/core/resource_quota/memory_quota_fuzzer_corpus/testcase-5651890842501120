@@ -34,8 +34,6 @@ actions {
                   actions {
                     quota: 83
                     allocation: 4
-                    rebind_quota {
-                    }
                   }
                   actions {
                     delete_quota {

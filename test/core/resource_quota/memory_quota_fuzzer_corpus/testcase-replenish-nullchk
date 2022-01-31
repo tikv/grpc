@@ -83,8 +83,6 @@ actions {
   allocation: 2
 }
 actions {
-  rebind_quota {
-  }
 }
 actions {
   quota: 2
@@ -179,8 +177,6 @@ actions {
   allocation: 2
 }
 actions {
-  rebind_quota {
-  }
 }
 actions {
   quota: 2
@@ -231,8 +227,6 @@ actions {
   allocation: 2
 }
 actions {
-  rebind_quota {
-  }
 }
 actions {
   create_allocator {
@@ -1139,8 +1133,6 @@ actions {
 actions {
   quota: 2
   allocator: -9437190
-  rebind_quota {
-  }
 }
 actions {
 }
@@ -1338,8 +1330,6 @@ actions {
   }
 }
 actions {
-  rebind_quota {
-  }
 }
 actions {
   quota: 2
@@ -1350,8 +1340,6 @@ actions {
 actions {
   quota: 2
   allocator: 7
-  rebind_quota {
-  }
 }
 actions {
   quota: 2
@@ -1379,8 +1367,6 @@ actions {
 actions {
   quota: 2
   allocator: 44
-  rebind_quota {
-  }
 }
 actions {
   quota: 2
